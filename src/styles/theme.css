@@ -295,6 +295,8 @@
     --color-utility-amber-500: var(--color-amber-500);
     --color-utility-amber-600: var(--color-amber-600);
     --color-utility-amber-700: var(--color-amber-700);
+    --color-utility-amber-800: var(--color-amber-800);
+    --color-utility-amber-900: var(--color-amber-900);
 
     /* TEXT COLORS */
     --color-text-primary: var(--color-neutral-900);

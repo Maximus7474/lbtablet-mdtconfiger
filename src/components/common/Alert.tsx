@@ -19,10 +19,10 @@ const alertStyles: Record<AlertColor, { root: string; icon: string; title: strin
         body: "text-utility-purple-700",
     },
     warning: {
-        root: "bg-utility-yellow-50 ring-utility-yellow-200",
-        icon: "text-utility-yellow-600",
-        title: "text-utility-yellow-800",
-        body: "text-utility-yellow-700",
+        root: "bg-utility-amber-50 ring-utility-amber-200",
+        icon: "text-utility-amber-600",
+        title: "text-utility-amber-600",
+        body: "text-utility-amber-800",
     },
     error: {
         root: "bg-utility-red-50 ring-utility-red-200",
