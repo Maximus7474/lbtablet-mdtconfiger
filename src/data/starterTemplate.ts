@@ -926,6 +926,30 @@ export const starterTemplate: MdtRootConfig = {
         "name": "Sheriff",
         "department": "Blaine County Sheriff's Office",
         "colorTheme": "#d97706",
+        "jobs": [
+            "sheriff"
+        ],
+        "defaultPermissions": {
+            "sheriff": {
+                "view": 0,
+                "create": 3,
+                "edit": 3,
+                "delete": 3,
+                "stash": 3,
+                "fine": 3,
+                "pin": 3,
+                "kick": 3,
+                "invite": 2,
+                "private": 3,
+                "triangulate": 2,
+                "unlock": 2,
+                "callHistory": 1,
+                "createWiretap": 2,
+                "listenWiretap": 1,
+                "messageWiretap": 1,
+                "removeWiretap": 2
+            }
+        },
         "disabledTabs": [
             "phone"
         ]

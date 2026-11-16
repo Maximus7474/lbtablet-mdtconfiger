@@ -21,7 +21,7 @@ const descriptionFor = {
     create: "The key becomes the top-level object key in mdts.json.",
     rename: "Every copy reference and shared tab pointing at this key is updated automatically.",
     duplicate: "Creates an independent copy of the MDT, its tabs and its permissions.",
-    copy: "The new MDT inherits settings, tabs and permissions from the source MDT using `copy`.",
+    copy: "The new MDT inherits settings and tabs from the source, with default permissions re-listed for its own job.",
 } as const;
 
 const confirmFor = {

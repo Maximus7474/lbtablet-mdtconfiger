@@ -7,6 +7,7 @@ import { Alert } from "@/components/common/Alert";
 import { SectionCard } from "@/components/common/SectionCard";
 import { useConfigStore } from "@/store/useConfigStore";
 import type { TabObject } from "@/types/mdt.types";
+import { expandLegacyDisabledTabs, isTabInherited, toggleInheritedTab } from "@/utils/inheritedTabs";
 import { resolveMdt, resolveMdtTabs } from "@/utils/sharingHelpers";
 
 const ICON_PATTERN = /^(\.\/assets\/|https:\/\/).*\.(png|jpg|webp)$/;
@@ -91,31 +92,43 @@ const HexColorField = ({ mdtKey, value }: { mdtKey: string; value: string | unde
     );
 };
 
-const TabOverrideList = ({ mdtKey, tabs, disabled }: { mdtKey: string; tabs: TabObject[]; disabled: string[] }) => {
+const TabInheritanceList = ({ mdtKey, tabs, disabled }: { mdtKey: string; tabs: TabObject[]; disabled: string[] }) => {
     const updateMdtField = useConfigStore((state) => state.updateMdtField);
 
-    const toggle = (tab: TabObject, isSelected: boolean) => {
-        const values = [tab.id || tab.type, tab.type];
-        const next = isSelected ? [...new Set([...disabled, ...values])] : disabled.filter((entry) => !values.includes(entry));
-        updateMdtField(mdtKey, "disabledTabs", next);
+    const effectiveDisabled = expandLegacyDisabledTabs(tabs, disabled);
+    const legacyTypeEntries = [...new Set(disabled)].filter(
+        (entry) => !tabs.some((tab) => tab.id === entry) && tabs.filter((tab) => tab.type === entry).length > 1,
+    );
+
+    const toggle = (tab: TabObject, shouldInherit: boolean) => {
+        updateMdtField(mdtKey, "disabledTabs", toggleInheritedTab(tabs, disabled, tab, shouldInherit));
     };
 
     return (
-        <div className="flex flex-col gap-2">
-            {tabs.map((tab) => {
-                const value = tab.id || tab.type;
-                const label = tab.label || tab.id || tab.type;
+        <div className="flex flex-col gap-3">
+            {legacyTypeEntries.length > 0 && (
+                <Alert color="gray" title="Legacy type-wide entries detected">
+                    <span className="font-mono">{legacyTypeEntries.join(", ")}</span> currently hides every tab of that type.
+                    Toggling a tab below converts it into individual tab entries.
+                </Alert>
+            )}
 
-                return (
-                    <Checkbox
-                        key={`${tab.type}-${value}`}
-                        label={label}
-                        hint={`${tab.type}${tab.id ? ` · ${tab.id}` : ""}`}
-                        isSelected={disabled.includes(value) || disabled.includes(tab.type)}
-                        onChange={(isSelected) => toggle(tab, isSelected)}
-                    />
-                );
-            })}
+            <div className="flex flex-col gap-2">
+                {tabs.map((tab) => {
+                    const value = tab.id || tab.type;
+                    const label = tab.label || tab.id || tab.type;
+
+                    return (
+                        <Checkbox
+                            key={`${tab.type}-${value}`}
+                            label={label}
+                            hint={`${tab.type}${tab.id ? ` · ${tab.id}` : ""}`}
+                            isSelected={isTabInherited(tab, effectiveDisabled)}
+                            onChange={(isSelected) => toggle(tab, isSelected)}
+                        />
+                    );
+                })}
+            </div>
         </div>
     );
 };
@@ -232,9 +245,9 @@ export const GeneralSettingsForm = ({ mdtKey }: { mdtKey: string }) => {
             {mdt.inheritedFrom && (
                 <SectionCard
                     title="Inherited tabs"
-                    description={`Tabs inherited from ${mdt.inheritedFrom}. Disable the ones this department should not see.`}
+                    description={`Tabs inherited from ${mdt.inheritedFrom}. All are included by default; uncheck the ones this department should not see.`}
                 >
-                    <TabOverrideList
+                    <TabInheritanceList
                         mdtKey={mdtKey}
                         tabs={inheritedTabs}
                         disabled={mdt.config.disabledTabs ?? []}

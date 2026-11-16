@@ -1,5 +1,6 @@
 import { getMdtEntries, type MdtConfig, type PermissionMap, type PermissionValue, type TabObject } from "@/types/mdt.types";
 import type { MdtRootConfig } from "@/types/mdt.types";
+import { expandLegacyDisabledTabs, isTabInherited } from "@/utils/inheritedTabs";
 
 export interface ResolvedMdt {
     key: string;
@@ -34,9 +35,9 @@ export function resolveMdtTabs(config: MdtRootConfig, key: string, seen: Set<str
     }
 
     const inherited = resolveMdtTabs(config, mdt.copy, seen);
-    const disabled = new Set(mdt.disabledTabs ?? []);
+    const disabled = expandLegacyDisabledTabs(inherited, mdt.disabledTabs ?? []);
 
-    return inherited.filter((tab) => !disabled.has(tab.id ?? "") && !disabled.has(tab.type));
+    return inherited.filter((tab) => isTabInherited(tab, disabled));
 }
 
 function resolveInheritedValue<K extends keyof MdtConfig>(

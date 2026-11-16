@@ -117,6 +117,26 @@ describe("importProject", () => {
         expect(state().config.Police).toEqual(canonicalConfig.Police);
     });
 
+    it("re-lists default permissions for a copied MDT's own job", () => {
+        importProject({ Police: minimalMdt() });
+
+        useConfigStore.getState().addMdt("Sheriff", "Police");
+
+        const sheriff = state().config.Sheriff as MdtConfig;
+        expect(sheriff).toMatchObject({ copy: "Police", jobs: ["sheriff"] });
+        expect(sheriff.defaultPermissions).toEqual({ sheriff: { view: 0 } });
+        expect(sheriff.disabledTabs).toEqual([]);
+        expect(state().selectedMdtKey).toBe("Sheriff");
+    });
+
+    it("falls back to a baseline permission when the source defines none", () => {
+        importProject({ Police: { ...minimalMdt(), defaultPermissions: undefined } });
+
+        useConfigStore.getState().addMdt("Sheriff", "Police");
+
+        expect((state().config.Sheriff as MdtConfig).defaultPermissions).toEqual({ sheriff: { view: 0 } });
+    });
+
     it("persists the imported project under the versioned storage key", () => {
         importProject({ Police: minimalMdt() });
 
@@ -166,6 +186,10 @@ describe("importProject", () => {
         const sharedOffences = police.tabs?.find((tab) => tab.type === "catalog");
         expect(sharedOffences).toMatchObject({ id: "offences", label: "Offences", shared: true, mdt: "Justice" });
         expect(sharedOffences?.severities).toBeUndefined();
+
+        const sheriff = state().config.Sheriff as MdtConfig;
+        expect(sheriff.jobs).toEqual(["sheriff"]);
+        expect(sheriff.defaultPermissions?.sheriff).toMatchObject({ view: 0, create: 3 });
 
         const profiles = police.tabs?.find((tab) => tab.type === "users");
         const entityField = profiles?.fields?.find((field) => field.type === "entity");

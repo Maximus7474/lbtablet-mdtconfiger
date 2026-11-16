@@ -239,9 +239,26 @@ export const useConfigStore = create<ConfigStore>()(
                             return;
                         }
 
-                        state.config[trimmed] = copyFromKey
-                            ? { copy: copyFromKey, name: titleCase(trimmed), department: "", disabledTabs: [] }
-                            : createDefaultMdt(trimmed);
+                        if (copyFromKey) {
+                            const source = getMdt(state.config, copyFromKey);
+                            const job = trimmed.toLowerCase();
+                            const sourceJob = source?.jobs?.[0] ?? copyFromKey.toLowerCase();
+                            const inheritedPermissions = source?.defaultPermissions?.[sourceJob];
+
+                            // The copy gets its own job and a matching default
+                            // permissions entry instead of relying on the source job.
+                            state.config[trimmed] = {
+                                copy: copyFromKey,
+                                name: titleCase(trimmed),
+                                department: "",
+                                jobs: [job],
+                                defaultPermissions: { [job]: clone(inheritedPermissions ?? { view: 0 }) },
+                                disabledTabs: [],
+                            };
+                        } else {
+                            state.config[trimmed] = createDefaultMdt(trimmed);
+                        }
+
                         state.selectedMdtKey = trimmed;
                         state.activeSection = "general";
                         state.selectedTabIndex = null;
