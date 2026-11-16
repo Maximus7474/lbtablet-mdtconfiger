@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, FilePlus, Sparkle, UploadSimple } from "@phosphor-icons/react";
+import { ArrowRightIcon, FilePlusIcon, SparkleIcon, UploadSimpleIcon } from "@phosphor-icons/react";
 import { Dialog, Modal, ModalOverlay } from "@/components/application/modals/modal";
 import { Alert } from "@/components/common/Alert";
 import { useConfigStore } from "@/store/useConfigStore";
@@ -92,7 +92,7 @@ export const StartProjectModal = () => {
                     <div className="grid gap-4 md:grid-cols-3">
                         <button type="button" className={cardClass} onClick={initEmptyProject}>
                             <span className={iconClass}>
-                                <FilePlus weight="duotone" className="size-6" />
+                                <FilePlusIcon weight="duotone" className="size-6" />
                             </span>
                             <span className="text-md font-semibold text-primary">Empty project</span>
                             <span className="text-sm text-tertiary">
@@ -100,13 +100,13 @@ export const StartProjectModal = () => {
                             </span>
                             <span className={footerActionClass}>
                                 Start empty
-                                <ArrowRight className="size-4" />
+                                <ArrowRightIcon className="size-4" />
                             </span>
                         </button>
 
                         <button type="button" className={cardClass} onClick={initFromTemplate}>
                             <span className={cx(iconClass, "bg-brand-primary text-brand-secondary ring-brand-200")}>
-                                <Sparkle weight="duotone" className="size-6" />
+                                <SparkleIcon weight="duotone" className="size-6" />
                             </span>
                             <span className="text-md font-semibold text-primary">Starter template</span>
                             <span className="text-sm text-tertiary">
@@ -114,7 +114,7 @@ export const StartProjectModal = () => {
                             </span>
                             <span className={footerActionClass}>
                                 Load template
-                                <ArrowRight className="size-4" />
+                                <ArrowRightIcon className="size-4" />
                             </span>
                         </button>
 
@@ -132,7 +132,7 @@ export const StartProjectModal = () => {
                             }}
                         >
                             <span className={iconClass}>
-                                <UploadSimple weight="duotone" className="size-6" />
+                                <UploadSimpleIcon weight="duotone" className="size-6" />
                             </span>
                             <span className="text-md font-semibold text-primary">Import mdts.json</span>
                             <span className="text-sm text-tertiary">
@@ -140,7 +140,7 @@ export const StartProjectModal = () => {
                             </span>
                             <span className={footerActionClass}>
                                 Choose file
-                                <ArrowRight className="size-4" />
+                                <ArrowRightIcon className="size-4" />
                             </span>
 
                             <input

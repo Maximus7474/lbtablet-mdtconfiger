@@ -1,12 +1,12 @@
 import {
-    CheckCircle,
-    CloudCheck,
-    Code,
-    DesktopTower,
-    DownloadSimple,
-    FolderPlus,
-    ShareNetwork,
-    WarningCircle,
+    CheckCircleIcon,
+    CloudCheckIcon,
+    CodeIcon,
+    DesktopTowerIcon,
+    DownloadSimpleIcon,
+    FolderPlusIcon,
+    ShareNetworkIcon,
+    WarningCircleIcon,
 } from "@phosphor-icons/react";
 import { Button } from "@/components/base/buttons/button";
 import { Tooltip, TooltipTrigger } from "@/components/base/tooltip/tooltip";
@@ -40,7 +40,7 @@ export const TopHeader = ({ issues, isChecking }: TopHeaderProps) => {
             <div className="flex h-16 items-center gap-3 px-4 sm:px-6">
                 <div className="flex items-center gap-2.5">
                     <span className="flex size-9 items-center justify-center rounded-lg bg-brand-primary text-brand-secondary ring-1 ring-brand-200 ring-inset">
-                        <DesktopTower weight="duotone" className="size-5" />
+                        <DesktopTowerIcon weight="duotone" className="size-5" />
                     </span>
 
                     <div className="flex flex-col leading-tight">
@@ -57,12 +57,12 @@ export const TopHeader = ({ issues, isChecking }: TopHeaderProps) => {
                         onClick={() => setLauncherOpen(true)}
                         className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-secondary px-2.5 py-1 text-xs font-medium text-tertiary outline-focus-ring transition hover:bg-primary_hover hover:text-secondary focus-visible:outline-2 focus-visible:outline-offset-2"
                     >
-                        <FolderPlus className="size-3.5" />
+                        <FolderPlusIcon className="size-3.5" />
                         New / reset
                     </button>
 
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-utility-green-50 px-2.5 py-1 text-xs font-medium text-utility-green-700 ring-1 ring-utility-green-200 ring-inset">
-                        <CloudCheck className="size-3.5" />
+                        <CloudCheckIcon className="size-3.5" />
                         Saved locally
                         <span className="text-utility-green-600/80">{lastSavedAt ? `· ${formatTime(lastSavedAt)}` : "· not yet"}</span>
                     </span>
@@ -83,7 +83,7 @@ export const TopHeader = ({ issues, isChecking }: TopHeaderProps) => {
                     <Button
                         color="secondary"
                         size="sm"
-                        iconLeading={isChecking ? CloudCheck : hasIssues ? WarningCircle : CheckCircle}
+                        iconLeading={isChecking ? CloudCheckIcon : hasIssues ? WarningCircleIcon : CheckCircleIcon}
                         onPress={() => setValidationOpen(true)}
                         isDisabled={!hasInitialized}
                         aria-label="Validation status"
@@ -97,7 +97,7 @@ export const TopHeader = ({ issues, isChecking }: TopHeaderProps) => {
                     <Button
                         color="secondary"
                         size="sm"
-                        iconLeading={ShareNetwork}
+                        iconLeading={ShareNetworkIcon}
                         onPress={() => setSharingOpen(true)}
                         isDisabled={!hasInitialized}
                         aria-label="Cross-MDT sharing"
@@ -108,7 +108,7 @@ export const TopHeader = ({ issues, isChecking }: TopHeaderProps) => {
                     <Button
                         color="secondary"
                         size="sm"
-                        iconLeading={Code}
+                        iconLeading={CodeIcon}
                         onPress={() => setRawJsonOpen(true)}
                         isDisabled={!canExport}
                         aria-label="View raw JSON"
@@ -119,7 +119,7 @@ export const TopHeader = ({ issues, isChecking }: TopHeaderProps) => {
                     <Button
                         color="primary"
                         size="sm"
-                        iconLeading={DownloadSimple}
+                        iconLeading={DownloadSimpleIcon}
                         onPress={() => downloadConfig(config)}
                         isDisabled={!canExport}
                     >

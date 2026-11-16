@@ -1,5 +1,5 @@
 import type { Icon as PhosphorIcon, IconProps } from "@phosphor-icons/react";
-import { Info, SealCheck, SealWarning, WarningCircle } from "@phosphor-icons/react";
+import { InfoIcon, SealCheckIcon, SealWarningIcon, WarningCircleIcon } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
 import { cx } from "@/utils/cx";
 
@@ -45,12 +45,12 @@ const alertStyles: Record<AlertColor, { root: string; icon: string; title: strin
 };
 
 const defaultIcons: Record<AlertColor, PhosphorIcon> = {
-    brand: Info,
-    purple: Info,
-    warning: WarningCircle,
-    error: WarningCircle,
-    success: SealCheck,
-    gray: SealWarning,
+    brand: InfoIcon,
+    purple: InfoIcon,
+    warning: WarningCircleIcon,
+    error: WarningCircleIcon,
+    success: SealCheckIcon,
+    gray: SealWarningIcon,
 };
 
 interface AlertProps {

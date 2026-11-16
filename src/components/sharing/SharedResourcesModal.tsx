@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { ArrowUpRight, LinkSimple, ShareNetwork } from "@phosphor-icons/react";
+import { ArrowUpRightIcon, LinkSimpleIcon, ShareNetworkIcon } from "@phosphor-icons/react";
 import { Badge, type BadgeColor } from "@/components/base/badges/badges";
 import { Button } from "@/components/base/buttons/button";
 import { ModalShell } from "@/components/common/ModalShell";
@@ -52,7 +52,7 @@ export const SharedResourcesModal = () => {
             {resources.length === 0 ? (
                 <div className="flex flex-col items-start gap-3 rounded-xl bg-secondary px-5 py-10 ring-1 ring-secondary ring-inset">
                     <span className="flex size-11 items-center justify-center rounded-full bg-primary text-fg-brand-primary ring-1 ring-secondary">
-                        <ShareNetwork className="size-5" />
+                        <ShareNetworkIcon className="size-5" />
                     </span>
                     <div>
                         <p className="text-sm font-semibold text-primary">Nothing shared yet</p>
@@ -95,7 +95,7 @@ export const SharedResourcesModal = () => {
                                     {resource.consumers.map((consumer) => (
                                         <div key={`${consumer.mdtKey}-${consumer.tab.id ?? consumer.tab.type}`} className="flex flex-wrap items-center gap-3 px-4 py-3">
                                             <span className="flex min-w-0 flex-1 items-center gap-2">
-                                                <LinkSimple className="size-4 shrink-0 text-fg-quaternary" />
+                                                <LinkSimpleIcon className="size-4 shrink-0 text-fg-quaternary" />
                                                 <span className="truncate text-sm font-medium text-secondary">{consumer.mdtName}</span>
                                                 <span className="truncate text-xs text-tertiary">
                                                     {consumer.tab.label ?? consumer.tab.id ?? consumer.tab.type}
@@ -109,7 +109,7 @@ export const SharedResourcesModal = () => {
                                             <Button
                                                 size="sm"
                                                 color="link-gray"
-                                                iconTrailing={ArrowUpRight}
+                                                iconTrailing={ArrowUpRightIcon}
                                                 onPress={() => jumpToConsumer(consumer.mdtKey, consumer.tab)}
                                             >
                                                 Edit access

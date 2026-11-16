@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { PaintBrush, UserCircleGear } from "@phosphor-icons/react";
+import { PaintBrushIcon, UserCircleGearIcon } from "@phosphor-icons/react";
 import { Checkbox } from "@/components/base/checkbox/checkbox";
 import { Input } from "@/components/base/input/input";
 import { Toggle } from "@/components/base/toggle/toggle";
@@ -165,7 +165,7 @@ export const GeneralSettingsForm = ({ mdtKey }: { mdtKey: string }) => {
     return (
         <div className="flex flex-col gap-5">
             {mdt.inheritedFrom && (
-                <Alert color="purple" title={`This MDT inherits from ${mdt.inheritedFrom}`} icon={UserCircleGear}>
+                <Alert color="purple" title={`This MDT inherits from ${mdt.inheritedFrom}`} icon={UserCircleGearIcon}>
                     Every value below is an optional override. Empty fields fall back to the source MDT at runtime.
                 </Alert>
             )}
@@ -222,7 +222,7 @@ export const GeneralSettingsForm = ({ mdtKey }: { mdtKey: string }) => {
                     <HexColorField key={mdtKey} mdtKey={mdtKey} value={mdt.config.colorTheme} />
 
                     <div className="flex items-start gap-3 rounded-lg bg-secondary px-4 py-3 ring-1 ring-secondary ring-inset">
-                        <PaintBrush className="mt-0.5 size-5 shrink-0 text-fg-brand-primary" />
+                        <PaintBrushIcon className="mt-0.5 size-5 shrink-0 text-fg-brand-primary" />
                         <p className="text-sm text-tertiary">
                             The accent is used across the MDT UI. Preview swatch updates as you type a valid hex value.
                         </p>

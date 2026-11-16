@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { Check, Copy, DownloadSimple } from "@phosphor-icons/react";
+import { CheckIcon, CopyIcon, DownloadSimpleIcon } from "@phosphor-icons/react";
 import { Button } from "@/components/base/buttons/button";
 import { ModalShell } from "@/components/common/ModalShell";
 import { useClipboard } from "@/hooks/use-clipboard";
@@ -23,10 +23,10 @@ export const RawJsonModal = () => {
             size="xl"
             footer={
                 <>
-                    <Button color="secondary" iconLeading={copied ? Check : Copy} onPress={() => void copy(json, "json")}>
+                    <Button color="secondary" iconLeading={copied ? CheckIcon : CopyIcon} onPress={() => void copy(json, "json")}>
                         {copied ? "Copied" : "Copy JSON"}
                     </Button>
-                    <Button color="primary" iconLeading={DownloadSimple} onPress={() => downloadConfig(config)}>
+                    <Button color="primary" iconLeading={DownloadSimpleIcon} onPress={() => downloadConfig(config)}>
                         Export mdts.json
                     </Button>
                 </>

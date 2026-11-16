@@ -1,4 +1,4 @@
-import { ArrowUpRight, CheckCircle, SealWarning } from "@phosphor-icons/react";
+import { ArrowUpRightIcon, CheckCircleIcon, SealWarningIcon } from "@phosphor-icons/react";
 import { SlideoutMenu } from "@/components/application/slideout-menus/slideout-menu";
 import { Badge } from "@/components/base/badges/badges";
 import { useConfigStore } from "@/store/useConfigStore";
@@ -34,7 +34,7 @@ export const ValidationDrawer = ({ issues, isChecking }: ValidationDrawerProps) 
                 {issues.length === 0 ? (
                     <div className="flex flex-col items-start gap-3 rounded-xl bg-utility-green-50 px-4 py-5 ring-1 ring-utility-green-200 ring-inset">
                         <span className="flex size-10 items-center justify-center rounded-full bg-utility-green-100 text-utility-green-700">
-                            <CheckCircle weight="fill" className="size-5" />
+                            <CheckCircleIcon weight="fill" className="size-5" />
                         </span>
                         <div>
                             <p className="text-sm font-semibold text-utility-green-800">
@@ -59,7 +59,7 @@ export const ValidationDrawer = ({ issues, isChecking }: ValidationDrawerProps) 
                                         "hover:bg-primary_hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
                                     )}
                                 >
-                                    <SealWarning weight="fill" className="mt-0.5 size-5 shrink-0 text-utility-red-500" />
+                                    <SealWarningIcon weight="fill" className="mt-0.5 size-5 shrink-0 text-utility-red-500" />
 
                                     <span className="flex min-w-0 flex-1 flex-col gap-1">
                                         <span className="flex flex-wrap items-center gap-2">
@@ -71,7 +71,7 @@ export const ValidationDrawer = ({ issues, isChecking }: ValidationDrawerProps) 
                                         <span className="text-sm text-tertiary">{issue.message}</span>
                                     </span>
 
-                                    <ArrowUpRight className="mt-0.5 size-4 shrink-0 text-fg-quaternary" />
+                                    <ArrowUpRightIcon className="mt-0.5 size-4 shrink-0 text-fg-quaternary" />
                                 </button>
                             </li>
                         ))}

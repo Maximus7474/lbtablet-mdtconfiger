@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { LinkSimple, Plus, Trash } from "@phosphor-icons/react";
+import { LinkSimpleIcon, PlusIcon, TrashIcon } from "@phosphor-icons/react";
 import { Badge } from "@/components/base/badges/badges";
 import { Button } from "@/components/base/buttons/button";
 import { ButtonUtility } from "@/components/base/buttons/button-utility";
@@ -146,7 +146,7 @@ const CatalogSettings = ({ mdtKey, tabIndex, tab }: { mdtKey: string; tabIndex: 
                             <ButtonUtility
                                 size="sm"
                                 color="tertiary"
-                                icon={Trash}
+                                icon={TrashIcon}
                                 tooltip="Remove severity"
                                 onPress={() =>
                                     updateTab(mdtKey, tabIndex, (draft) => {
@@ -159,7 +159,7 @@ const CatalogSettings = ({ mdtKey, tabIndex, tab }: { mdtKey: string; tabIndex: 
 
                     <div className="flex items-end gap-2">
                         <Input aria-label="New severity" size="sm" placeholder="e.g. Felony" value={severityName} onChange={setSeverityName} className="max-w-xs" />
-                        <Button size="sm" color="secondary" iconLeading={Plus} onPress={addSeverity}>
+                        <Button size="sm" color="secondary" iconLeading={PlusIcon} onPress={addSeverity}>
                             Add severity
                         </Button>
                     </div>
@@ -230,7 +230,7 @@ const UnitsSettings = ({ mdtKey, tabIndex, tab }: { mdtKey: string; tabIndex: nu
                             <ButtonUtility
                                 size="sm"
                                 color="tertiary"
-                                icon={Trash}
+                                icon={TrashIcon}
                                 tooltip="Remove status"
                                 onPress={() =>
                                     updateTab(mdtKey, tabIndex, (draft) => {
@@ -249,7 +249,7 @@ const UnitsSettings = ({ mdtKey, tabIndex, tab }: { mdtKey: string; tabIndex: nu
 
                     <div className="flex items-end gap-2">
                         <Input aria-label="New status" size="sm" placeholder="e.g. On scene" value={statusName} onChange={setStatusName} className="max-w-xs" />
-                        <Button size="sm" color="secondary" iconLeading={Plus} onPress={addStatus}>
+                        <Button size="sm" color="secondary" iconLeading={PlusIcon} onPress={addStatus}>
                             Add status
                         </Button>
                     </div>
@@ -312,7 +312,7 @@ const UnitsSettings = ({ mdtKey, tabIndex, tab }: { mdtKey: string; tabIndex: nu
                             <ButtonUtility
                                 size="sm"
                                 color="tertiary"
-                                icon={Trash}
+                                icon={TrashIcon}
                                 tooltip="Remove unit"
                                 onPress={() =>
                                     updateTab(mdtKey, tabIndex, (draft) => {
@@ -328,7 +328,7 @@ const UnitsSettings = ({ mdtKey, tabIndex, tab }: { mdtKey: string; tabIndex: nu
                     <Button
                         size="sm"
                         color="secondary"
-                        iconLeading={Plus}
+                        iconLeading={PlusIcon}
                         className="w-max"
                         onPress={() =>
                             updateTab(mdtKey, tabIndex, (draft) => {
@@ -515,7 +515,7 @@ export const TabDetailEditor = ({ mdtKey, tabIndex }: { mdtKey: string; tabIndex
                 <Alert
                     color="brand"
                     title={`Shared tab from ${tab.mdt}`}
-                    icon={LinkSimple}
+                    icon={LinkSimpleIcon}
                     actions={
                         <Badge size="sm" type="pill-color" color="blue">
                             {tab.type}
@@ -548,7 +548,7 @@ export const TabDetailEditor = ({ mdtKey, tabIndex }: { mdtKey: string; tabIndex
                 title={`${tab.label || definition.label} settings`}
                 description={definition.description}
                 actions={
-                    <Button size="sm" color="secondary-destructive" iconLeading={Trash} onPress={() => setConfirmDelete(true)}>
+                    <Button size="sm" color="secondary-destructive" iconLeading={TrashIcon} onPress={() => setConfirmDelete(true)}>
                         Delete tab
                     </Button>
                 }

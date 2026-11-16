@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Copy, Files, LinkSimple, PencilSimple, Plus, ShareNetwork, Trash } from "@phosphor-icons/react";
+import { CopyIcon, FilesIcon, LinkSimpleIcon, PencilSimpleIcon, PlusIcon, ShareNetworkIcon, TrashIcon } from "@phosphor-icons/react";
 import { Badge } from "@/components/base/badges/badges";
 import { Button } from "@/components/base/buttons/button";
 import { Dropdown } from "@/components/base/dropdown/dropdown";
@@ -30,7 +30,7 @@ export const MdtSidebar = () => {
                     </Badge>
                 </div>
 
-                <Button size="sm" color="secondary" iconLeading={Plus} onPress={() => openMdtDialog("create")} aria-label="Add MDT">
+                <Button size="sm" color="secondary" iconLeading={PlusIcon} onPress={() => openMdtDialog("create")} aria-label="Add MDT">
                     Add
                 </Button>
             </div>
@@ -40,7 +40,7 @@ export const MdtSidebar = () => {
                     <div className="rounded-xl border border-dashed border-border-primary px-4 py-8 text-center">
                         <p className="text-sm font-medium text-secondary">No MDTs yet</p>
                         <p className="mt-1 text-xs text-tertiary">Add your first department to start building.</p>
-                        <Button size="sm" color="secondary" iconLeading={Plus} className="mt-3" onPress={() => openMdtDialog("create")}>
+                        <Button size="sm" color="secondary" iconLeading={PlusIcon} className="mt-3" onPress={() => openMdtDialog("create")}>
                             Add MDT
                         </Button>
                     </div>
@@ -90,21 +90,21 @@ export const MdtSidebar = () => {
 
                                         {mdt.inheritedFrom && (
                                             <Badge size="sm" type="pill-color" color="purple" className="inline-flex items-center gap-1">
-                                                <Copy className="size-3" />
+                                                <CopyIcon className="size-3" />
                                                 Copies {mdt.inheritedFrom}
                                             </Badge>
                                         )}
 
                                         {ownedShares > 0 && (
                                             <Badge size="sm" type="pill-color" color="blue" className="inline-flex items-center gap-1">
-                                                <ShareNetwork className="size-3" />
+                                                <ShareNetworkIcon className="size-3" />
                                                 Shares {ownedShares}
                                             </Badge>
                                         )}
 
                                         {incomingShares > 0 && (
                                             <Badge size="sm" type="pill-color" color="brand" className="inline-flex items-center gap-1">
-                                                <LinkSimple className="size-3" />
+                                                <LinkSimpleIcon className="size-3" />
                                                 {incomingShares} shared
                                             </Badge>
                                         )}
@@ -133,11 +133,11 @@ export const MdtSidebar = () => {
                                                 }
                                             }}
                                         >
-                                            <Dropdown.Item id="duplicate" label="Duplicate MDT" icon={Files} />
-                                            <Dropdown.Item id="copy" label="Create inherited MDT" icon={Copy} />
-                                            <Dropdown.Item id="rename" label="Rename key" icon={PencilSimple} />
+                                            <Dropdown.Item id="duplicate" label="Duplicate MDT" icon={FilesIcon} />
+                                            <Dropdown.Item id="copy" label="Create inherited MDT" icon={CopyIcon} />
+                                            <Dropdown.Item id="rename" label="Rename key" icon={PencilSimpleIcon} />
                                             <Dropdown.Separator />
-                                            <Dropdown.Item id="delete" label="Delete MDT" icon={Trash} className="text-error-primary" />
+                                            <Dropdown.Item id="delete" label="Delete MDT" icon={TrashIcon} className="text-error-primary" />
                                         </Dropdown.Menu>
                                     </Dropdown.Popover>
                                 </Dropdown.Root>

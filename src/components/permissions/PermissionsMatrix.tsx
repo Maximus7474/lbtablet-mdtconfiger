@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Plus, X } from "@phosphor-icons/react";
+import { PlusIcon, XIcon } from "@phosphor-icons/react";
 import { Button } from "@/components/base/buttons/button";
 import { ButtonUtility } from "@/components/base/buttons/button-utility";
 import { Input } from "@/components/base/input/input";
@@ -204,7 +204,7 @@ export const PermissionsMatrix = ({
                                             <ButtonUtility
                                                 size="xs"
                                                 color="tertiary"
-                                                icon={X}
+                                                icon={XIcon}
                                                 tooltip="Remove job role"
                                                 onPress={() => onRemoveJob(job)}
                                             />
@@ -244,7 +244,7 @@ export const PermissionsMatrix = ({
                         hint="Job names must match the ones used by your server."
                     />
 
-                    <Button color="secondary" iconLeading={Plus} onPress={handleAddJob} isDisabled={!newJob.trim()}>
+                    <Button color="secondary" iconLeading={PlusIcon} onPress={handleAddJob} isDisabled={!newJob.trim()}>
                         Add role
                     </Button>
                 </div>

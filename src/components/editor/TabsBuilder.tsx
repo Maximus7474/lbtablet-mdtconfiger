@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowDown, ArrowUp, LinkSimple, Plus } from "@phosphor-icons/react";
+import { ArrowDownIcon, ArrowUpIcon, LinkSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 import { Badge } from "@/components/base/badges/badges";
 import { Button } from "@/components/base/buttons/button";
 import { ButtonUtility } from "@/components/base/buttons/button-utility";
@@ -265,7 +265,7 @@ export const TabsBuilder = ({ mdtKey }: { mdtKey: string }) => {
                 title="Tabs"
                 description={`${tabs.length} tab${tabs.length === 1 ? "" : "s"} in this MDT.`}
                 actions={
-                    <Button size="sm" color="secondary" iconLeading={Plus} onPress={() => setAddOpen(true)}>
+                    <Button size="sm" color="secondary" iconLeading={PlusIcon} onPress={() => setAddOpen(true)}>
                         Add tab
                     </Button>
                 }
@@ -307,7 +307,7 @@ export const TabsBuilder = ({ mdtKey }: { mdtKey: string }) => {
                                             </span>
                                             {tab.shared && (
                                                 <Badge size="sm" type="pill-color" color="blue" className="mt-1 inline-flex w-max items-center gap-1">
-                                                    <LinkSimple className="size-3" />
+                                                    <LinkSimpleIcon className="size-3" />
                                                     Shared from {tab.mdt}
                                                 </Badge>
                                             )}
@@ -318,7 +318,7 @@ export const TabsBuilder = ({ mdtKey }: { mdtKey: string }) => {
                                         <ButtonUtility
                                             size="xs"
                                             color="tertiary"
-                                            icon={ArrowUp}
+                                            icon={ArrowUpIcon}
                                             tooltip="Move up"
                                             isDisabled={index === 0}
                                             onPress={() => reorderTabs(mdtKey, index, index - 1)}
@@ -326,7 +326,7 @@ export const TabsBuilder = ({ mdtKey }: { mdtKey: string }) => {
                                         <ButtonUtility
                                             size="xs"
                                             color="tertiary"
-                                            icon={ArrowDown}
+                                            icon={ArrowDownIcon}
                                             tooltip="Move down"
                                             isDisabled={index === tabs.length - 1}
                                             onPress={() => reorderTabs(mdtKey, index, index + 1)}
@@ -348,7 +348,7 @@ export const TabsBuilder = ({ mdtKey }: { mdtKey: string }) => {
                             <p className="text-sm text-tertiary">
                                 Tabs drive the in-game navigation. Reports, catalogs and record types can be shared across departments.
                             </p>
-                            <Button size="sm" color="secondary" iconLeading={Plus} onPress={() => setAddOpen(true)}>
+                            <Button size="sm" color="secondary" iconLeading={PlusIcon} onPress={() => setAddOpen(true)}>
                                 Add the first tab
                             </Button>
                         </div>

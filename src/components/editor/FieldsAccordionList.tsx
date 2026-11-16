@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowDown, ArrowUp, CaretDown, Plus, Trash } from "@phosphor-icons/react";
+import { ArrowDownIcon, ArrowUpIcon, CaretDownIcon, PlusIcon, TrashIcon } from "@phosphor-icons/react";
 import { Badge } from "@/components/base/badges/badges";
 import { Button } from "@/components/base/buttons/button";
 import { ButtonUtility } from "@/components/base/buttons/button-utility";
@@ -100,7 +100,7 @@ const FieldCard = ({ field, index, canMoveUp, canMoveDown, onPatch, onMove, onDe
                     onClick={() => setExpanded((value) => !value)}
                     className="flex min-w-0 flex-1 items-center gap-2.5 text-left outline-focus-ring focus-visible:outline-2 focus-visible:outline-offset-2"
                 >
-                    <CaretDown className={cx("size-4 shrink-0 text-fg-quaternary transition-transform", !expanded && "-rotate-90")} />
+                    <CaretDownIcon className={cx("size-4 shrink-0 text-fg-quaternary transition-transform", !expanded && "-rotate-90")} />
 
                     <span className="flex min-w-0 flex-col">
                         <span className="truncate text-sm font-semibold text-primary">{field.label || field.id}</span>
@@ -115,9 +115,9 @@ const FieldCard = ({ field, index, canMoveUp, canMoveDown, onPatch, onMove, onDe
                     {definition?.label ?? field.type}
                 </Badge>
 
-                <ButtonUtility size="xs" color="tertiary" icon={ArrowUp} tooltip="Move up" isDisabled={!canMoveUp} onPress={() => onMove(-1)} />
-                <ButtonUtility size="xs" color="tertiary" icon={ArrowDown} tooltip="Move down" isDisabled={!canMoveDown} onPress={() => onMove(1)} />
-                <ButtonUtility size="xs" color="tertiary" icon={Trash} tooltip="Delete field" onPress={onDelete} />
+                <ButtonUtility size="xs" color="tertiary" icon={ArrowUpIcon} tooltip="Move up" isDisabled={!canMoveUp} onPress={() => onMove(-1)} />
+                <ButtonUtility size="xs" color="tertiary" icon={ArrowDownIcon} tooltip="Move down" isDisabled={!canMoveDown} onPress={() => onMove(1)} />
+                <ButtonUtility size="xs" color="tertiary" icon={TrashIcon} tooltip="Delete field" onPress={onDelete} />
             </div>
 
             {expanded && (
@@ -259,7 +259,7 @@ const FieldCard = ({ field, index, canMoveUp, canMoveDown, onPatch, onMove, onDe
                                             <ButtonUtility
                                                 size="sm"
                                                 color="tertiary"
-                                                icon={Trash}
+                                                icon={TrashIcon}
                                                 tooltip="Remove option"
                                                 onPress={() =>
                                                     onPatch((draft) => {
@@ -276,7 +276,7 @@ const FieldCard = ({ field, index, canMoveUp, canMoveDown, onPatch, onMove, onDe
                                 <Button
                                     size="sm"
                                     color="secondary"
-                                    iconLeading={Plus}
+                                    iconLeading={PlusIcon}
                                     onPress={() =>
                                         onPatch((draft) => {
                                             draft.options = [...(draft.options ?? []), `Option ${(draft.options?.length ?? 0) + 1}`];
@@ -289,7 +289,7 @@ const FieldCard = ({ field, index, canMoveUp, canMoveDown, onPatch, onMove, onDe
                                 <Button
                                     size="sm"
                                     color="secondary"
-                                    iconLeading={Plus}
+                                    iconLeading={PlusIcon}
                                     onPress={() =>
                                         onPatch((draft) => {
                                             const existing = (draft.options ?? []).map((option, itemIndex) => optionId(option, itemIndex));
@@ -398,7 +398,7 @@ const FieldCard = ({ field, index, canMoveUp, canMoveDown, onPatch, onMove, onDe
                                         <Input aria-label="Slider label" size="sm" value={value} onChange={(next) => onPatch((draft) => {
                                             draft.sliderLabels = { ...(draft.sliderLabels ?? {}), [key]: next };
                                         })} className="flex-1" />
-                                        <ButtonUtility size="sm" color="tertiary" icon={Trash} tooltip="Remove label" onPress={() => onPatch((draft) => {
+                                        <ButtonUtility size="sm" color="tertiary" icon={TrashIcon} tooltip="Remove label" onPress={() => onPatch((draft) => {
                                             const labels = { ...(draft.sliderLabels ?? {}) };
                                             delete labels[key];
                                             draft.sliderLabels = labels;
@@ -409,7 +409,7 @@ const FieldCard = ({ field, index, canMoveUp, canMoveDown, onPatch, onMove, onDe
                                 <Button
                                     size="sm"
                                     color="secondary"
-                                    iconLeading={Plus}
+                                    iconLeading={PlusIcon}
                                     className="w-max"
                                     onPress={() => onPatch((draft) => {
                                         draft.sliderLabels = { ...(draft.sliderLabels ?? {}), [String((draft.min ?? 0) + (draft.step ?? 1) * (Object.keys(draft.sliderLabels ?? {}).length + 1))]: "Label" };
@@ -485,7 +485,7 @@ export const FieldsAccordionList = ({ mdtKey, tabIndex }: { mdtKey: string; tabI
                         {(item) => <Select.Item id={item.id} label={item.label} supportingText={item.supportingText} />}
                     </Select>
 
-                    <Button size="sm" color="secondary" iconLeading={Plus} onPress={handleAdd}>
+                    <Button size="sm" color="secondary" iconLeading={PlusIcon} onPress={handleAdd}>
                         Add field
                     </Button>
                 </div>
