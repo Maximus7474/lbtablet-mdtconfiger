@@ -20,6 +20,30 @@
     scrollbar-width: none; /* Firefox */
 }
 
+* {
+    scrollbar-color: #475467 #1d2939;
+}
+
+*::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner {
+    background: #1d2939;
+}
+
+*::-webkit-scrollbar-thumb {
+    background: #475467;
+    border: 2px solid #1d2939;
+    border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: #667085;
+}
+
 @utility transition-inherit-all {
     transition-property: inherit;
     transition-duration: inherit;
