@@ -152,12 +152,6 @@ export const StartProjectModal = () => {
                             />
                         </label>
                     </div>
-
-                    <p className="text-xs text-tertiary">
-                        Tip: use <span className="font-medium text-secondary">Shared tabs</span> for cross-department records such as
-                        warrants and offence catalogs, and <span className="font-medium text-secondary">copy</span> inheritance for
-                        near-identical departments.
-                    </p>
                 </Dialog>
             </Modal>
         </ModalOverlay>
