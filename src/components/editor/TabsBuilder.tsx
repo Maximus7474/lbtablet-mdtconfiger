@@ -48,10 +48,10 @@ const AddTabModal = ({ mdtKey, onClose }: AddTabModalProps) => {
     const definition = TAB_DEFINITIONS[type];
     const owners = getMdtEntries(config).filter(([key]) => key !== mdtKey);
     const ownerTabs = ownerMdt ? resolveMdtTabs(config, ownerMdt) : [];
-    const reportSources = ownerTabs.filter((tab) => tab.type === "reports");
+    const shareSources = ownerTabs.filter((tab) => tab.type === type && Boolean(tab.id));
     const canShare = definition.sharedCapable && owners.length > 0;
     const sharing = isShared && canShare;
-    const sharingBlocked = isShared && canShare && (!ownerMdt || (type === "reports" && !sourceTabId));
+    const sharingBlocked = isShared && canShare && (!ownerMdt || !sourceTabId);
 
     const handleCreate = () => {
         if (!mdt) {
@@ -69,6 +69,8 @@ const AddTabModal = ({ mdtKey, onClose }: AddTabModalProps) => {
         if (type === "reports") {
             tab.id = (sharing ? sourceTabId : tabId).trim() || slugify(label || definition.label);
             tab.name = (name.trim() || base.name) || undefined;
+        } else if (type === "catalog") {
+            tab.id = tabId.trim() || slugify(label || definition.label);
         } else if (tabId.trim()) {
             tab.id = tabId.trim();
         }
@@ -78,16 +80,16 @@ const AddTabModal = ({ mdtKey, onClose }: AddTabModalProps) => {
         }
 
         if (sharing) {
-            const source = ownerTabs.find((candidate) => candidate.type === type && (!sourceTabId || candidate.id === sourceTabId));
+            const source = ownerTabs.find((candidate) => candidate.type === type && candidate.id === sourceTabId);
 
             tab.shared = true;
             tab.mdt = ownerMdt;
+            tab.id = sourceTabId;
             tab.permissions = {
                 [job]: { view: 0, create: false, edit: false, delete: false },
             };
 
             if (type === "reports") {
-                tab.id = sourceTabId || source?.id || tab.id;
                 tab.label = label.trim() || source?.label || definition.label;
                 tab.icon = icon.trim() || source?.icon || tab.icon;
                 delete tab.fields;
@@ -136,6 +138,7 @@ const AddTabModal = ({ mdtKey, onClose }: AddTabModalProps) => {
 
                         const next = String(key) as TabType;
                         setType(next);
+                        setSourceTabId("");
                         setIcon(TAB_DEFINITIONS[next].create().icon ?? "IoFolder");
 
                         if (!TAB_DEFINITIONS[next].sharedCapable) {
@@ -171,19 +174,33 @@ const AddTabModal = ({ mdtKey, onClose }: AddTabModalProps) => {
                                     {(item) => <Select.Item id={item.id} label={item.label} supportingText={item.supportingText} />}
                                 </Select>
 
-                                {type === "reports" && (
+                                {(type === "reports" || type === "catalog") && (
                                     <Select
-                                        label="Source report tab"
-                                        placeholder="Select a report tab"
-                                        items={reportSources.map((tab) => ({ id: tab.id ?? tab.type, label: tab.label ?? tab.id ?? tab.type, supportingText: tab.id }))}
+                                        label={type === "reports" ? "Source report tab" : "Source catalog tab"}
+                                        placeholder={type === "reports" ? "Select a report tab" : "Select a catalog tab"}
+                                        items={shareSources.map((tab) => ({
+                                            id: tab.id ?? "",
+                                            label: tab.label ?? tab.id ?? tab.type,
+                                            supportingText: tab.id,
+                                        }))}
                                         selectedKey={sourceTabId || null}
                                         onSelectionChange={(key) => setSourceTabId(String(key ?? ""))}
-                                        hint="Must match the owner's reports tab ID."
+                                        hint={
+                                            type === "reports"
+                                                ? "Must match the owner's reports tab ID."
+                                                : "Only catalogs with a tab ID can be shared."
+                                        }
                                     >
                                         {(item) => <Select.Item id={item.id} label={item.label} supportingText={item.supportingText} />}
                                     </Select>
                                 )}
                             </div>
+                        )}
+
+                        {isShared && ownerMdt && shareSources.length === 0 && (
+                            <Alert color="warning" title={`No shareable ${definition.label.toLowerCase()} tab`} className="mt-4">
+                                Give {ownerMdt}&rsquo;s {definition.label.toLowerCase()} tab a tab ID first, then share it from here.
+                            </Alert>
                         )}
                     </div>
                 )}

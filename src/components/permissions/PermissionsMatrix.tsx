@@ -12,8 +12,8 @@ import { cx } from "@/utils/cx";
 const MODE_ITEMS = [
     { id: "disabled", label: "Disabled" },
     { id: "all", label: "All grades (0+)" },
-    { id: "min", label: "Min grade…" },
-    { id: "specific", label: "Specific grades…" },
+    { id: "min", label: "Min grade" },
+    { id: "specific", label: "Specific grades" },
 ];
 
 type PermissionMode = "disabled" | "all" | "min" | "specific";

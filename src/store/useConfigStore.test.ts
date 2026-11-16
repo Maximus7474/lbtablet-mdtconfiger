@@ -159,6 +159,14 @@ describe("importProject", () => {
 
         expect(justice.tabs?.find((tab) => tab.type === "reports" && tab.id === "warrants")?.shared).toBeUndefined();
 
+        const offences = justice.tabs?.find((tab) => tab.type === "catalog");
+        expect(offences).toMatchObject({ id: "offences", label: "Offences" });
+        expect(offences?.shared).toBeUndefined();
+
+        const sharedOffences = police.tabs?.find((tab) => tab.type === "catalog");
+        expect(sharedOffences).toMatchObject({ id: "offences", label: "Offences", shared: true, mdt: "Justice" });
+        expect(sharedOffences?.severities).toBeUndefined();
+
         const profiles = police.tabs?.find((tab) => tab.type === "users");
         const entityField = profiles?.fields?.find((field) => field.type === "entity");
         expect(entityField?.entityFields?.length ?? 0).toBeGreaterThan(0);

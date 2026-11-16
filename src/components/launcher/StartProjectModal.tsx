@@ -110,7 +110,7 @@ export const StartProjectModal = () => {
                             </span>
                             <span className="text-md font-semibold text-primary">Starter template</span>
                             <span className="text-sm text-tertiary">
-                                Police, Justice (owner of Warrants), Sheriff, Ambulance, Fire and Mechanic, with sharing wired up.
+                                Police, Justice (owner of Warrants and the Offences catalog), Sheriff, Ambulance, Fire and Mechanic, with sharing wired up.
                             </span>
                             <span className={footerActionClass}>
                                 Load template
@@ -155,7 +155,8 @@ export const StartProjectModal = () => {
 
                     <p className="text-xs text-tertiary">
                         Tip: use <span className="font-medium text-secondary">Shared tabs</span> for cross-department records such as
-                        warrants, and <span className="font-medium text-secondary">copy</span> inheritance for near-identical departments.
+                        warrants and offence catalogs, and <span className="font-medium text-secondary">copy</span> inheritance for
+                        near-identical departments.
                     </p>
                 </Dialog>
             </Modal>

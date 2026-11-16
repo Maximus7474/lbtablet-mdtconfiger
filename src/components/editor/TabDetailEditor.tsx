@@ -505,6 +505,8 @@ export const TabDetailEditor = ({ mdtKey, tabIndex }: { mdtKey: string; tabIndex
     const definition = TAB_DEFINITIONS[tab.type];
     const ownerTabs = tab.shared && tab.mdt ? resolveMdtTabs(config, tab.mdt) : [];
     const sourceTab = ownerTabs.find((candidate) => (tab.id && candidate.id === tab.id) || candidate.type === tab.type);
+    const missingCatalogSource =
+        tab.shared && tab.type === "catalog" && Boolean(tab.id) && !ownerTabs.some((candidate) => candidate.type === "catalog" && candidate.id === tab.id);
     const patch = (updater: (draft: TabObject) => void) => updateTab(mdtKey, tabIndex, updater);
 
     return (
@@ -533,6 +535,12 @@ export const TabDetailEditor = ({ mdtKey, tabIndex }: { mdtKey: string; tabIndex
             {tab.shared && tab.type === "reports" && !sourceTab && (
                 <Alert color="error" title="Source tab not found">
                     {tab.mdt} has no reports tab with ID <span className="font-mono">{tab.id}</span>. Fix the owner or the tab ID.
+                </Alert>
+            )}
+
+            {missingCatalogSource && (
+                <Alert color="error" title="Source catalog not found">
+                    {tab.mdt} has no catalog tab with ID <span className="font-mono">{tab.id}</span>. Fix the owner or the tab ID.
                 </Alert>
             )}
 
@@ -567,16 +575,20 @@ export const TabDetailEditor = ({ mdtKey, tabIndex }: { mdtKey: string; tabIndex
                         <IoniconPicker value={tab.icon} onChange={(value) => patch((draft) => void (draft.icon = value))} />
                     </div>
 
-                    {(tab.type === "reports" || tab.type === "iframe") && (
+                    {(tab.type === "reports" || tab.type === "iframe" || tab.type === "catalog") && (
                         <Input
                             label="Tab ID"
                             value={tab.id ?? ""}
-                            onChange={(value) => patch((draft) => void (draft.id = value))}
-                            isDisabled={Boolean(tab.shared && tab.type === "reports")}
+                            onChange={(value) => patch((draft) => void (draft.id = value || undefined))}
+                            isDisabled={Boolean(tab.shared && (tab.type === "reports" || tab.type === "catalog"))}
                             hint={
                                 tab.shared && tab.type === "reports"
                                     ? "Inherited from the owning MDT and must match its reports tab ID."
-                                    : "Used by permissions and by linked fields."
+                                    : tab.shared && tab.type === "catalog"
+                                      ? "Inherited from the owning MDT and must match its catalog tab ID."
+                                      : tab.type === "catalog"
+                                        ? "Optional identifier used when sharing this catalog with other MDTs."
+                                        : "Used by permissions and by linked fields."
                             }
                             inputClassName="font-mono"
                         />
