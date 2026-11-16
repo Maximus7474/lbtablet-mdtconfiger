@@ -3,7 +3,6 @@ import {
     CloudCheckIcon,
     CodeIcon,
     DesktopTowerIcon,
-    DownloadSimpleIcon,
     FolderPlusIcon,
     ShareNetworkIcon,
     WarningCircleIcon,
@@ -11,7 +10,6 @@ import {
 import { Button } from "@/components/base/buttons/button";
 import { Tooltip, TooltipTrigger } from "@/components/base/tooltip/tooltip";
 import { useConfigStore } from "@/store/useConfigStore";
-import { downloadConfig } from "@/utils/cleanExport";
 import { formatTime } from "@/utils/id";
 import type { ValidationIssue } from "@/utils/schemaValidator";
 import { cx } from "@/utils/cx";
@@ -111,10 +109,9 @@ export const TopHeader = ({ issues, isChecking }: TopHeaderProps) => {
                         iconLeading={CodeIcon}
                         onPress={() => setRawJsonOpen(true)}
                         isDisabled={!canExport}
-                        aria-label="View raw JSON"
+                        aria-label="Export mdts.json"
                     >
-                        <span className="max-md:hidden">
-                          Export mdts.json</span>
+                        <span className="max-md:hidden">Export mdts.json</span>
                     </Button>
                 </div>
             </div>
