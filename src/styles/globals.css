@@ -44,6 +44,16 @@
     background: #667085;
 }
 
+/*
+ * React Aria locks page scroll while a modal or slideout is open and reserves
+ * a `scrollbar-gutter` on <html>. Because the page cannot scroll in that
+ * state, the reserved gutter only leaves an empty strip, so drop it while
+ * keeping the scroll lock itself.
+ */
+html[style*="scrollbar-gutter: stable"] {
+    scrollbar-gutter: auto !important;
+}
+
 @utility transition-inherit-all {
     transition-property: inherit;
     transition-duration: inherit;
