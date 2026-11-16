@@ -1,5 +1,6 @@
 // Generated from the canonical mdts.json preset, with the Justice-owned warrants workflow
 // and a Sheriff MDT that inherits from Police via `copy`.
+import { DISABLED_GRADE } from "@/components/permissions/PermissionsMatrix";
 import type { MdtRootConfig } from "@/types/mdt.types";
 
 export const starterTemplate: MdtRootConfig = {
@@ -608,9 +609,9 @@ export const starterTemplate: MdtRootConfig = {
                 "permissions": {
                     "police": {
                         "view": 0,
-                        "create": false,
-                        "edit": false,
-                        "delete": false
+                        "create": DISABLED_GRADE,
+                        "edit": DISABLED_GRADE,
+                        "delete": DISABLED_GRADE
                     }
                 }
             },
@@ -624,9 +625,9 @@ export const starterTemplate: MdtRootConfig = {
                 "permissions": {
                     "police": {
                         "view": 0,
-                        "create": false,
-                        "edit": false,
-                        "delete": false
+                        "create": DISABLED_GRADE,
+                        "edit": DISABLED_GRADE,
+                        "delete": DISABLED_GRADE
                     }
                 }
             },
@@ -894,9 +895,9 @@ export const starterTemplate: MdtRootConfig = {
                 "permissions": {
                     "doj": {
                         "view": 0,
-                        "create": false,
-                        "edit": false,
-                        "delete": false
+                        "create": DISABLED_GRADE,
+                        "edit": DISABLED_GRADE,
+                        "delete": DISABLED_GRADE
                     }
                 }
             },
@@ -910,9 +911,9 @@ export const starterTemplate: MdtRootConfig = {
                 "permissions": {
                     "doj": {
                         "view": 0,
-                        "create": false,
-                        "edit": false,
-                        "delete": false
+                        "create": DISABLED_GRADE,
+                        "edit": DISABLED_GRADE,
+                        "delete": DISABLED_GRADE
                     }
                 }
             }

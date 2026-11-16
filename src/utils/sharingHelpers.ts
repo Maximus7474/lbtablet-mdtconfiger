@@ -1,3 +1,4 @@
+import { DISABLED_GRADE } from "@/components/permissions/PermissionsMatrix";
 import { getMdtEntries, type MdtConfig, type PermissionMap, type PermissionValue, type TabObject } from "@/types/mdt.types";
 import type { MdtRootConfig } from "@/types/mdt.types";
 import { expandLegacyDisabledTabs, isTabInherited } from "@/utils/inheritedTabs";
@@ -111,7 +112,7 @@ export function permissionLabel(value: PermissionValue | undefined): string {
         return "All grades";
     }
 
-    if (value === false) {
+    if (value === false || value === DISABLED_GRADE) {
         return "Disabled";
     }
 
@@ -136,7 +137,9 @@ export function summariseAccess(permissions: Record<string, PermissionMap> | und
         return { label: "No permissions set", tone: "none" };
     }
 
-    const canWrite = [first.create, first.edit, first.delete].some((value) => value !== undefined && value !== false);
+    const canWrite = [first.create, first.edit, first.delete].some(
+        (value) => value !== undefined && value !== false && value !== DISABLED_GRADE,
+    );
 
     if (!canWrite) {
         const view = first.view;

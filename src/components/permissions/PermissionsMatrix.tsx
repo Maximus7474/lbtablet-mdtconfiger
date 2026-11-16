@@ -18,8 +18,11 @@ const MODE_ITEMS = [
 
 type PermissionMode = "disabled" | "all" | "min" | "specific";
 
+/** A grade no player can reach, used instead of `false` for disabled actions. */
+export const DISABLED_GRADE = 999;
+
 function modeFor(value: PermissionValue | undefined): PermissionMode {
-    if (value === undefined || value === false) {
+    if (value === undefined || value === false || value === DISABLED_GRADE) {
         return "disabled";
     }
 
@@ -51,13 +54,13 @@ const PermissionCell = ({ value, onChange, label }: PermissionCellProps) => {
     const handleModeChange = (nextMode: PermissionMode) => {
         switch (nextMode) {
             case "disabled":
-                onChange(false);
+                onChange(DISABLED_GRADE);
                 break;
             case "all":
                 onChange(true);
                 break;
             case "min":
-                onChange(typeof value === "number" && !Array.isArray(value) ? value : 0);
+                onChange(typeof value === "number" && !Array.isArray(value) && value !== DISABLED_GRADE ? value : 0);
                 break;
             case "specific":
                 onChange(Array.isArray(value) ? value : [0]);

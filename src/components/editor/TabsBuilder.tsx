@@ -19,6 +19,7 @@ import { slugify } from "@/utils/id";
 import { resolveMdt, resolveMdtTabs } from "@/utils/sharingHelpers";
 import { cx } from "@/utils/cx";
 import { TabDetailEditor } from "./TabDetailEditor";
+import { DISABLED_GRADE } from "../permissions/PermissionsMatrix";
 
 const TAB_TYPE_ITEMS = TAB_TYPE_ORDER.map((type) => ({
     id: type,
@@ -86,7 +87,7 @@ const AddTabModal = ({ mdtKey, onClose }: AddTabModalProps) => {
             tab.mdt = ownerMdt;
             tab.id = sourceTabId;
             tab.permissions = {
-                [job]: { view: 0, create: false, edit: false, delete: false },
+                [job]: { view: 0, create: DISABLED_GRADE, edit: DISABLED_GRADE, delete: DISABLED_GRADE },
             };
 
             if (type === "reports") {
