@@ -106,24 +106,15 @@ export const TopHeader = ({ issues, isChecking }: TopHeaderProps) => {
                     </Button>
 
                     <Button
-                        color="secondary"
+                        color="primary"
                         size="sm"
                         iconLeading={CodeIcon}
                         onPress={() => setRawJsonOpen(true)}
                         isDisabled={!canExport}
                         aria-label="View raw JSON"
                     >
-                        <span className="max-md:hidden">Raw JSON</span>
-                    </Button>
-
-                    <Button
-                        color="primary"
-                        size="sm"
-                        iconLeading={DownloadSimpleIcon}
-                        onPress={() => downloadConfig(config)}
-                        isDisabled={!canExport}
-                    >
-                        Export mdts.json
+                        <span className="max-md:hidden">
+                          Export mdts.json</span>
                     </Button>
                 </div>
             </div>
