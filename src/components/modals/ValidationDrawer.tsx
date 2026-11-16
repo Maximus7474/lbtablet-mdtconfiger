@@ -16,7 +16,7 @@ export const ValidationDrawer = ({ issues, isChecking }: ValidationDrawerProps) 
     const focusIssue = useConfigStore((state) => state.focusIssue);
 
     return (
-        <SlideoutMenu isOpen={isOpen} onOpenChange={setValidationOpen}>
+        <SlideoutMenu isOpen={isOpen} onOpenChange={setValidationOpen} className="z-50">
             <SlideoutMenu.Header onClose={() => setValidationOpen(false)}>
                 <div className="flex flex-col gap-1 pr-10">
                     <h2 className="text-lg font-semibold text-primary">Schema validation</h2>
