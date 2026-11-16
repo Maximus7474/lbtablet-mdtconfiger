@@ -616,25 +616,19 @@ export const starterTemplate: MdtRootConfig = {
             },
             {
                 "type": "catalog",
+                "id": "offences",
                 "label": "Offences",
-                "name": "offence",
                 "icon": "IoBook",
-                "fine": true,
-                "jail": true,
-                "severities": [
-                    {
-                        "id": "Infraction",
-                        "color": "green"
-                    },
-                    {
-                        "id": "Misdemeanor",
-                        "color": "orange"
-                    },
-                    {
-                        "id": "Felony",
-                        "color": "red"
+                "shared": true,
+                "mdt": "Justice",
+                "permissions": {
+                    "police": {
+                        "view": 0,
+                        "create": false,
+                        "edit": false,
+                        "delete": false
                     }
-                ]
+                }
             },
             {
                 "type": "employees",
@@ -736,6 +730,29 @@ export const starterTemplate: MdtRootConfig = {
                     "warrants",
                     "reports",
                     "cases"
+                ]
+            },
+            {
+                "type": "catalog",
+                "id": "offences",
+                "label": "Offences",
+                "name": "offence",
+                "icon": "IoBook",
+                "fine": true,
+                "jail": true,
+                "severities": [
+                    {
+                        "id": "Infraction",
+                        "color": "green"
+                    },
+                    {
+                        "id": "Misdemeanor",
+                        "color": "orange"
+                    },
+                    {
+                        "id": "Felony",
+                        "color": "red"
+                    }
                 ]
             },
             {
