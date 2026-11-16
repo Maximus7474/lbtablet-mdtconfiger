@@ -700,14 +700,11 @@ export const starterTemplate: MdtRootConfig = {
             "doj"
         ],
         "callsign": {
-            "enabled": true,
-            "format": "[J-111]",
-            "requireTemplate": true,
-            "allowChange": true,
-            "autoGenerate": true
+            "enabled": false,
+            "format": "[111]"
         },
         "options": {
-            "dutyBlips": true,
+            "dutyBlips": false,
             "stackCriminalCharges": true
         },
         "defaultPermissions": {
@@ -950,9 +947,7 @@ export const starterTemplate: MdtRootConfig = {
                 "removeWiretap": 2
             }
         },
-        "disabledTabs": [
-            "phone"
-        ]
+        "disabledTabs": []
     },
     "Ambulance": {
         "name": "Ambulance",
@@ -963,14 +958,13 @@ export const starterTemplate: MdtRootConfig = {
         "colorTheme": "#ff0000",
         "callsign": {
             "enabled": true,
-            "format": "[11-1111]",
+            "format": "[1111]",
             "requireTemplate": true,
             "allowChange": true,
             "autoGenerate": true
         },
         "options": {
-            "dutyBlips": true,
-            "stackCriminalCharges": true
+            "dutyBlips": true
         },
         "defaultPermissions": {
             "ambulance": {
@@ -1394,14 +1388,11 @@ export const starterTemplate: MdtRootConfig = {
         "icon": "./assets/img/icons/mdt/mechanic.png",
         "colorTheme": "#eb8934",
         "callsign": {
-            "enabled": true,
-            "format": "[M-111]",
-            "requireTemplate": true,
-            "allowChange": true,
-            "autoGenerate": true
+            "enabled": false,
+            "format": "[111]"
         },
         "options": {
-            "dutyBlips": true
+            "dutyBlips": false
         },
         "defaultPermissions": {
             "mechanic": {
