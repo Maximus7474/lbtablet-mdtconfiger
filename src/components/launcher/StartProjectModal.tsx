@@ -132,7 +132,7 @@ export const StartProjectModal = () => {
                             }}
                         >
                             <span className={iconClass}>
-                                <UploadSimpleIcon weight="duotone" className="size-6" />
+                                <UploadSimpleIcon className="size-6" />
                             </span>
                             <span className="text-md font-semibold text-primary">Import mdts.json</span>
                             <span className="text-sm text-tertiary">
