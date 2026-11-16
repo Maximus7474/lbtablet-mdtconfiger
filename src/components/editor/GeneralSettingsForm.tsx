@@ -89,11 +89,13 @@ const HexColorField = ({ mdtKey, value }: { mdtKey: string; value: string | unde
                             }
                         }}
                         isInvalid={!isValid}
-                        hint={isValid ? "Hex color used for the MDT accent." : "Use a hex value such as #348de9."}
                         inputClassName="font-mono"
                     />
                 </div>
-            </div>
+        </div>
+
+        <span className="text-sm text-tertiary">
+          {isValid ? "Hex color used for the MDT accent." : "Use a hex value such as #348de9."}</span>
         </div>
     );
 };
@@ -221,7 +223,7 @@ export const GeneralSettingsForm = ({ mdtKey }: { mdtKey: string }) => {
 
                     <HexColorField key={mdtKey} mdtKey={mdtKey} value={mdt.config.colorTheme} />
 
-                    <div className="flex items-start gap-3 rounded-lg bg-secondary px-4 py-3 ring-1 ring-secondary ring-inset">
+                    <div className="flex items-center gap-3 rounded-lg bg-secondary px-4 py-3 ring-1 ring-secondary ring-inset">
                         <PaintBrushIcon className="mt-0.5 size-5 shrink-0 text-fg-brand-primary" />
                         <p className="text-sm text-tertiary">
                             The accent is used across the MDT UI. Preview swatch updates as you type a valid hex value.
