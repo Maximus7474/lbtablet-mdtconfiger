@@ -219,7 +219,7 @@ export const GeneralSettingsForm = ({ mdtKey }: { mdtKey: string }) => {
                         inputClassName="font-mono text-xs"
                     />
 
-                    <HexColorField mdtKey={mdtKey} value={mdt.config.colorTheme} />
+                    <HexColorField key={mdtKey} mdtKey={mdtKey} value={mdt.config.colorTheme} />
 
                     <div className="flex items-start gap-3 rounded-lg bg-secondary px-4 py-3 ring-1 ring-secondary ring-inset">
                         <PaintBrush className="mt-0.5 size-5 shrink-0 text-fg-brand-primary" />
@@ -232,7 +232,7 @@ export const GeneralSettingsForm = ({ mdtKey }: { mdtKey: string }) => {
 
             <SectionCard title="Jobs & access" description="Job names that can open this MDT on the server.">
                 <div className="grid gap-5 md:grid-cols-2">
-                    <JobsField mdtKey={mdtKey} jobs={mdt.config.jobs} />
+                    <JobsField key={mdtKey} mdtKey={mdtKey} jobs={mdt.config.jobs} />
 
                     <div className="flex flex-col gap-2 rounded-lg bg-secondary px-4 py-3 ring-1 ring-secondary ring-inset">
                         <p className="text-xs font-semibold tracking-wide text-tertiary uppercase">Detected roles</p>
