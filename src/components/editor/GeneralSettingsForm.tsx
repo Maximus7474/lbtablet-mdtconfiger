@@ -61,33 +61,39 @@ const HexColorField = ({ mdtKey, value }: { mdtKey: string; value: string | unde
     };
 
     return (
-        <div className="flex items-end gap-3">
-            <label
-                className="relative size-10 shrink-0 cursor-pointer overflow-hidden rounded-lg ring-1 ring-secondary ring-inset"
-                style={{ backgroundColor: expandHex(draft) }}
-            >
-                <input
-                    type="color"
-                    aria-label="Pick theme color"
-                    value={expandHex(draft)}
-                    onChange={(event) => commit(event.target.value)}
-                    className="absolute -inset-2 size-14 cursor-pointer border-0 p-0 opacity-0"
-                />
-            </label>
+        <div className="flex flex-col gap-1.5">
+            <span className="text-sm font-medium text-secondary">Color theme</span>
 
-            <Input
-                label="Color theme"
-                value={draft}
-                onChange={commit}
-                onBlur={() => {
-                    if (!isValid) {
-                        setDraft(value ?? "#348de9");
-                    }
-                }}
-                isInvalid={!isValid}
-                hint={isValid ? "Hex color used for the MDT accent." : "Use a hex value such as #348de9."}
-                inputClassName="font-mono"
-            />
+            <div className="flex items-start gap-3">
+                <label
+                    className="relative size-10 shrink-0 cursor-pointer overflow-hidden rounded-lg ring-1 ring-secondary ring-inset"
+                    style={{ backgroundColor: expandHex(draft) }}
+                >
+                    <input
+                        type="color"
+                        aria-label="Pick theme color"
+                        value={expandHex(draft)}
+                        onChange={(event) => commit(event.target.value)}
+                        className="absolute -inset-2 size-14 cursor-pointer border-0 p-0 opacity-0"
+                    />
+                </label>
+
+                <div className="min-w-0 flex-1">
+                    <Input
+                        aria-label="Color theme"
+                        value={draft}
+                        onChange={commit}
+                        onBlur={() => {
+                            if (!isValid) {
+                                setDraft(value ?? "#348de9");
+                            }
+                        }}
+                        isInvalid={!isValid}
+                        hint={isValid ? "Hex color used for the MDT accent." : "Use a hex value such as #348de9."}
+                        inputClassName="font-mono"
+                    />
+                </div>
+            </div>
         </div>
     );
 };
