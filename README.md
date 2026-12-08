@@ -1,5 +1,7 @@
 # React + TypeScript + Vite
 
+<!-- Disclaimer to the devs, yes this is f***ing vibe coded slop -->
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 While this project uses React, Vite supports many popular JS frameworks. [See all the supported frameworks](https://vitejs.dev/guide/#scaffolding-your-first-vite-project).
